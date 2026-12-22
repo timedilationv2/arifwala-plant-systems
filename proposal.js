@@ -50,7 +50,7 @@ function show(n,annotate){
  $('prev').href=route(clamp(n-1,1,count));$('next').href=route(clamp(n+1,1,count));
  $('prev').setAttribute('aria-disabled',String(n===1));$('next').setAttribute('aria-disabled',String(n===count));
  $('transcript').textContent=p.text.length>80?p.text:'This page has little or no usable text layer. The original page image and PDF are the sources to read.';
- const note=n>=159?'This is an original drawing, not a redrawn schematic. Open the PDF page for its original resolution.':n>=120&&n<=132?'This manufacturer page is preserved as an image. Small labels may not appear in search.':'';
+ const note=n===159?'The supplied page identifies the plan layout, but its drawing frame has no legible plan detail. The original page is preserved without reconstruction.':n>=159?'This is an original drawing, not a redrawn schematic. Open the PDF page for its original resolution.':n>=120&&n<=132?'This manufacturer page is preserved as an image. Small labels may not appear in search.':'';
  $('page-note').hidden=!note;$('page-note').textContent=note;
  [...$('groups').querySelectorAll('a')].forEach((a,i)=>{if(i===section(n))a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
  try{localStorage.setItem('arifwala-full-page',String(n))}catch{}
