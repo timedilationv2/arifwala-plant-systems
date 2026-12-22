@@ -17,3 +17,5 @@ Routes include `#docs/page-13`, `#source/page-13`, `#report/full/page-10`,
 `#water/overview?q=370%20m3%2Fh`. The source page number is shared between the
 Markdown and original views; authored PDF page numbers are tracked separately.
 Source citations open a comparison panel without replacing the active route.
+
+The five-page portal user guide shares the report reader at `#report/userguide/page-1`. Its PDF and rendered pages are in the same document workspace; the main PDF report tab returns to the expanded reference guide.

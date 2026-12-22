@@ -41,6 +41,9 @@ home=node(legacy,'//*[@id="home"]');home.attrib.pop('class',None);home.set('id',
 for a in home.xpath('.//a[@data-compare-page]'):a.attrib.pop('data-compare-page',None)
 # Keep homepage links even though the existing header is replaced by the single shell.
 for a in home.xpath('.//a[@id="resume"]'):a.getparent().remove(a)
+# Help is part of the same report reader, not an external document.
+for a in home.xpath('.//a[@class="simple-summary"]'):
+ a.addnext(html.fragment_fromstring('<a class="simple-summary user-guide-link" href="#report/userguide/page-1">Portal user guide</a>'))
 stream=node(docs,'//div[contains(concat(" ",normalize-space(@class)," ")," markup-stream ")]');transform(stream,'docs')
 nav=node(docs,'//*[@id="page-nav"]');transform(nav,'docs')
 for a in nav.xpath('.//a[@href="#docs/top"]'):a.set('href','#docs/overview')
@@ -78,7 +81,7 @@ trace_src=(R/'proposal.js').read_text();trace=trace_src[trace_src.index('const t
 views={
 'home':serialize(home), 'docs':serialize(stream),'guide':'<header class="view-heading"><p class="eyebrow">Authored reference</p><h1>Engineering field guide</h1><p>26 edited chapters with source citations.</p></header>'+''.join(guide_sections),
 'source':'<header class="view-heading"><p class="eyebrow">GXED · Original proposal</p><h1>Original source</h1><p>178 original pages, including 20 drawing sheets. Scroll continuously or use the page control.</p></header>'+source,
-'report':'<header class="view-heading"><p class="eyebrow">Technical reference</p><h1 id="report-title">Expanded Field Guide</h1><p id="report-description"></p><a id="report-download" download>Download PDF</a></header><div id="report-pages" class="report-pages"></div>',
+'report':'<header class="view-heading"><p class="eyebrow" id="report-eyebrow">Technical reference</p><h1 id="report-title">Expanded Field Guide</h1><p id="report-description"></p><a id="report-download" download>Download PDF</a></header><div id="report-pages" class="report-pages"></div>',
 'summary':'<header class="view-heading"><p class="eyebrow">Technical proposal</p><h1>Summary</h1><p>Two-page executive summary of the proposed plant.</p><a href="Arifwala-Technical-Proposal-Summary.pdf" download>Download PDF</a></header><div id="summary-pages" class="report-pages"></div>',
 'drawings':'<header class="view-heading"><p class="eyebrow">Annex III</p><h1>Engineering drawings</h1><p>20 original sheets. Drawing numbers and source pages are retained.</p></header><div id="drawing-register-view"></div><div id="drawing-preview" hidden></div>',
 'index':'<header class="view-heading"><p class="eyebrow">Engineering reference</p><h1>Search &amp; index</h1><p>Search the proposal, subject register, edited guide and drawings.</p></header><form id="index-mobile-search" class="mobile-index-search" role="search"><label class="sr-only" for="index-mobile-query">Search the engineering reference</label><input id="index-mobile-query" type="search" placeholder="Find a topic or drawing ID…" autocomplete="off"><button type="submit">Search</button></form><div id="search-results" aria-live="polite"></div>',
