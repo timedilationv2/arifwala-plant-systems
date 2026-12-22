@@ -2,6 +2,7 @@
 const args=new URLSearchParams(location.search);
 const variants=new Map([
  ['field',{file:'Arifwala-Expanded-Technical-Field-Guide.pdf',name:'Expanded Field Guide',pages:99,sub:'Authored technical reference'}],
+ ['summary',{file:'Arifwala-Technical-Proposal-Summary.pdf',name:'Technical Proposal Summary',pages:2,sub:'Summary of the May 2018 proposal'}],
  ['short',{file:'Arifwala-Plant-Systems-Print.pdf',name:'Short Portfolio Guide',pages:29,sub:'Abridged print edition'}],
  ['original',{file:'Arifwala-Original-Proposal.pdf',name:'Original GXED Proposal',pages:178,sub:'Unedited engineering source'}]
 ]);
