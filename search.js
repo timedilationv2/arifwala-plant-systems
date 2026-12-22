@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id),d=window.ARIFWALA_INDEX,pages=window.PRO
 function node(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
 function anchor(h,t){const a=node('a',t);a.href=h;return a}
 const dest=n=>'proposal.html#page='+n;
+const register=n=>'drawings.html#drawing-'+n;
 function norm(t){return t.toLowerCase().replace(/[\u2010-\u2015]/g,'-').replace(/\s+/g,' ').trim()}
 for(const subject of d.subjects){
  const details=node('details'),u=node('ul');
@@ -33,11 +34,14 @@ function search(){
  group('Original proposal',pagesFound,p=>{
   const pos=p.index.indexOf(words[0]);
   const snippet=pos>=0?(pos>35?'…':'')+p.index.slice(Math.max(0,pos-35),pos+75)+(pos+75<p.index.length?'…':''):'';
-  return [anchor(dest(p.n),'PDF p. '+p.n+' · '+p.title),node('span',snippet)];
+  const links=[anchor(dest(p.n),'PDF p. '+p.n+' · '+p.title)];
+  if(p.n>=159){const drawing=anchor(register(p.n),'Find in drawings');drawing.className='search-drawing-route';drawing.setAttribute('aria-label','Find PDF page '+p.n+' in drawings');links.push(drawing)}
+  return [...links,node('span',snippet)];
  });
  $('result-summary').textContent=matches.length||chapters.length||pagesFound.length?[ [matches.length,'index subject'],[chapters.length,'guide chapter'],[pagesFound.length,'source page'] ].map(([n,label])=>n+' '+label+(n===1?'':'s')).join(' · '):'No matches. Try a shorter term, a PDF page number, or a drawing ID.';
  $('lookup-results').setAttribute('aria-busy','false');
 }
-form.addEventListener('submit',e=>{e.preventDefault();const u=new URL(location.href);if(term.value.trim())u.searchParams.set('q',term.value.trim());else u.searchParams.delete('q');try{history.replaceState(null,'',u)}catch{}search()});
-term.addEventListener('search',()=>{if(!term.value)search()});
+function submitSearch(){const u=new URL(location.href);if(term.value.trim())u.searchParams.set('q',term.value.trim());else u.searchParams.delete('q');try{history.replaceState(null,'',u)}catch{}search()}
+form.addEventListener('submit',e=>{e.preventDefault();submitSearch()});
+term.addEventListener('search',()=>{if(!term.value)submitSearch()});
 const q=new URLSearchParams(location.search).get('q');if(q){term.value=q;search()}
