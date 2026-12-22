@@ -2,7 +2,7 @@
  'use strict';
  const header=document.querySelector('.journey-header');
  const back=document.getElementById('journey-back');
- const names={'index.html':'Home','proposal.html':'Reader','drawings.html':'Drawings','search.html':'Search results','pdf.html':'PDFs'};
+ const names={'index.html':'Home','proposal.html':'Reader','drawings.html':'Drawings','search.html':'Search results','pdf.html':'PDFs','cooling-review.html':'Cooling tower writing sample','proposal-markup.html':'Markdown proposal','water-reference.html':'Water system reference'};
  const folder=new URL('.',location.href);
  const sameFile=u=>u.protocol===folder.protocol&&u.host===folder.host&&new URL('.',u).pathname===folder.pathname;
  const leaf=u=>u.pathname.split('/').pop()||'index.html';
@@ -12,7 +12,7 @@
    const u=new URL(raw,folder), path=leaf(u), h=u.hash;
    if(!sameFile(u)||!Object.hasOwn(names,path)||u.username||u.password)return null;
    const params=new URLSearchParams();
-   if(path==='search.html'){
+   if(path==='search.html'||path==='proposal-markup.html'||path==='water-reference.html'){
     const q=u.searchParams.get('q');if(q)params.set('q',q.slice(0,120));
    }else if(path==='pdf.html'){
     const item=u.searchParams.get('edition'), page=u.searchParams.get('page');
@@ -47,7 +47,12 @@
  function key(a){return a.id?'#'+a.id:a.getAttribute('href')||''}
  function matches(f){return Array.from(document.querySelectorAll('a[href]')).filter(a=>key(a)===f&&!a.closest('.journey-header'))}
  const snapshot=a=>{
-  const r=safeRoute(location.href);
+  let r=safeRoute(location.href);
+  if(here==='proposal-markup.html'){
+    const n=Number(document.body.dataset.readingPage);
+    if(n>=1&&n<=178)r=r.split('#')[0]+'#page-'+n;
+    else if(n===179)r=r.split('#')[0]+'#editorial-notes';
+  }
   const f=a&&!a.closest('.journey-header')?key(a):'';
   return {r,y:Math.round(scrollY),f:f.slice(0,180),i:Math.max(0,matches(f).indexOf(a)),t:f?Math.round(a.getBoundingClientRect().top):0};
  };
@@ -57,11 +62,14 @@
    const p=new URLSearchParams(u.hash.slice(1)).get('page');
    return p?'Back to source page '+p:'Back to the source reader';
   }
+  if(path==='cooling-review.html'||(path==='index.html'&&u.hash==='#cooling-tower-review'))return 'Back to the cooling tower writing sample';
+  if(path==='proposal-markup.html')return 'Back to the Markdown proposal';
+  if(path==='water-reference.html')return 'Back to the water-system reference';
   if(path==='index.html'&&u.hash&&u.hash!=='#home')return 'Back to the field guide';
   if(path==='search.html')return u.searchParams.has('q')?'Back to search results':'Back to Search & Index';
   if(path==='drawings.html')return 'Back to drawings';
   if(path==='pdf.html')return 'Back to the PDF';
-  return 'Back to the showcase';
+  return 'Back to the project homepage';
  }
  const isReturn=new URLSearchParams(location.search).get('returning')==='1';
  // Returning URLs carry the destination position; the last entry is the position,
@@ -94,6 +102,7 @@
  function headerSize(){document.documentElement.style.setProperty('--journey-header-height',header.offsetHeight+'px')}
  new ResizeObserver(headerSize).observe(header);headerSize();syncModes();
  addEventListener('hashchange',syncModes);addEventListener('popstate',syncModes);
+ document.addEventListener('arifwala:guide-route',syncModes);
  document.addEventListener('click',e=>{
   const a=e.target.closest('a[href]');
   if(!a||a===back||e.defaultPrevented||e.button!==0||e.metaKey||e.altKey||e.shiftKey||e.ctrlKey||a.target||a.hasAttribute('download'))return;

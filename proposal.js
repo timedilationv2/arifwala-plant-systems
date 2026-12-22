@@ -3,7 +3,7 @@ const pages=window.PROPOSAL_PAGES, count=pages.length,$=id=>document.getElementB
 const image=$('scan'),plate=$('plate'),pan=plate.parentElement;
 const route=(number)=>'#page='+number, doc='Arifwala-Original-Proposal.pdf';
 const traces={
- cooling:{title:'Cooling towers: five or six?', summary:'Compare the hydraulic description, the civil description, and the drawing. The proposal does not establish an approved tower count.', guide:'index.html#cooling-tower-review', steps:[
+ cooling:{title:'Cooling towers: five or six?', summary:'Compare the hydraulic description, the civil description, and the drawing. The proposal does not establish an approved tower count.', guide:'cooling-review.html', steps:[
   ['Hydraulic count',15,'Section 4.2 starts the sentence with five sets at the foot of this page. The equipment name and rating continue on PDF page 16.'],
   ['Per-tower rating',16,'The continuation identifies the equipment as mechanical draft cooling towers and gives a per-tower flow of 4,300 m³/h. Read with the five-set count on PDF page 15.'],
   ['Civil description',18,'Section 4.6.1.2 lists six mechanical draft cooling towers. This is the conflicting civil count.'],
@@ -28,7 +28,7 @@ let current=1,zoom=1,sequence=0,loaded=false,lastHash='';
 function el(tag,text){const x=document.createElement(tag);if(text)x.textContent=text;return x}
 function link(h,t){const a=el('a',t);a.href=h;return a}
 function clamp(n,min,max){return Math.max(min,Math.min(max,n))}
-function setZoom(value){zoom=clamp(value,1,5);plate.style.width=(100*zoom)+'%';$('out').disabled=zoom===1;$('in').disabled=zoom===5;$('fit').textContent=zoom===1?'Fit':Math.round(zoom*100)+'%'}
+function setZoom(value){zoom=clamp(value,1,5);pan.classList.toggle('is-zoomed',zoom>1);plate.style.width=(100*zoom)+'%';$('out').disabled=zoom===1;$('in').disabled=zoom===5;$('fit').textContent=zoom===1?'Fit':Math.round(zoom*100)+'%'}
 function section(n){return n<44?0:n<119?1:n<159?2:3}
 const sections=['Technical proposal','Equipment schedules','Manufacturer material','Engineering drawings'];
 function show(n,annotate){
@@ -45,7 +45,7 @@ function show(n,annotate){
  $('view-label').textContent=annotate&&p.spots.length?'Original page · highlighted terms':'Original page image';
  $('section-label').textContent=sections[section(n)]+' / PDF '+String(n).padStart(3,'0');
  $('page-title').textContent=p.title;
- $('num').value=n;$('pdf-page').href='pdf.html?edition=original&page='+n;
+ $('num').value=n;$('pdf-page').href='pdf.html?edition=original&page='+n;$('continuous-page').href='proposal-markup.html#page-'+n;
  $('folio').textContent='GXED technical proposal · PDF page '+String(n).padStart(3,'0')+' / '+count;
  $('prev').href=route(clamp(n-1,1,count));$('next').href=route(clamp(n+1,1,count));
  $('prev').setAttribute('aria-disabled',String(n===1));$('next').setAttribute('aria-disabled',String(n===count));
@@ -75,7 +75,7 @@ function change(focus=true){
     water:['M3 12h5m24 0h5M8 4h24v16H8zm6 2v12m6-12v12m6-12v12','M3 12h5m24 0h5M8 4h24v16H8zm6 7c2-6 4 6 6 0s4 6 6 0','M3 12h5m24 0h5M8 4h24v16H8zm6 4v8m12-8v8m-8-4h4','M10 6c0-4 20-4 20 0v12c0 4-20 4-20 0zm0 0c0 4 20 4 20 0','M4 17l10-10 11 8 10-12M4 21h32']
    };line.setAttribute('d',shapes[key][i]);pict.append(line);b.append(number,pict,el('span',name));b.onclick=()=>navigate('#trace='+key+'&step='+(i+1));$('trace-steps').append(b);
   });
-  $('trace-detail').replaceChildren(el('strong',label+' · PDF page '+pg),el('p',description),link(t.guide,'Open the edited field-guide chapter →'));
+  $('trace-detail').replaceChildren(el('strong',label+' · PDF page '+pg),el('p',description),link(t.guide,key==='cooling'?'Back to the cooling tower writing sample':'Open the edited field-guide chapter →'));
   show(pg,key==='cooling'); if(focus){const stepChange=sequence===key; const nodes=$('trace-steps').children; (stepChange?nodes[idx]:$('trace-title')).focus({preventScroll:true});if(!stepChange)$('walkthrough').scrollIntoView({block:'start'});}
   sequence=key;
  }else{
