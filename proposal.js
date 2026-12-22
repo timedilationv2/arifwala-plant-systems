@@ -45,7 +45,7 @@ function show(n,annotate){
  $('view-label').textContent=annotate&&p.spots.length?'Original page · highlighted terms':'Original page image';
  $('section-label').textContent=sections[section(n)]+' / PDF '+String(n).padStart(3,'0');
  $('page-title').textContent=p.title;
- $('num').value=n;$('pdf-page').href=doc+'#page='+n;
+ $('num').value=n;$('pdf-page').href='pdf.html?edition=original&page='+n;
  $('folio').textContent='GXED technical proposal · PDF page '+String(n).padStart(3,'0')+' / '+count;
  $('prev').href=route(clamp(n-1,1,count));$('next').href=route(clamp(n+1,1,count));
  $('prev').setAttribute('aria-disabled',String(n===1));$('next').setAttribute('aria-disabled',String(n===count));

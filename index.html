@@ -1617,7 +1617,7 @@ body:not(.js):has(#cooling-tower-review:target) #home{display:none}
 <p class="report-imprint">01 / PDF report</p>
 <h2 id="pdf-card-title">Read the PDF edition</h2>
 <p>An expanded field guide with rewritten chapters, typeset equipment schedules, and original drawing details.</p>
-<a class="path-action" href="Arifwala-Expanded-Technical-Field-Guide.pdf">Open the field guide PDF <span aria-hidden="true">→</span></a>
+<a class="path-action" href="pdf.html">Open the field guide PDF <span aria-hidden="true">→</span></a>
 </section>
 <section class="path-card path-interactive" aria-labelledby="source-card-title">
 <p class="report-imprint">02 / Interactive reader</p>
@@ -1635,7 +1635,7 @@ body:not(.js):has(#cooling-tower-review:target) #home{display:none}
 <div class="rtd-actions" aria-label="Other reading options">
 <a id="start-reading" href="#follow-the-fuel-and-gas-paths">Start reading the edited guide</a>
 <a class="sample-route" href="#cooling-tower-review">Cooling tower writing sample</a>
-<a class="rtd-pdf" download="Arifwala-Plant-Systems-Print.pdf" href="Arifwala-Plant-Systems-Print.pdf">Short portfolio PDF · 29 pages</a>
+<a href="drawings.html">Engineering drawings</a><a class="rtd-pdf" href="pdf.html?edition=short">Short portfolio PDF · 29 pages</a>
 <a id="resume" href="#follow-the-fuel-and-gas-paths" hidden></a>
 </div>
 </section>
@@ -1765,12 +1765,12 @@ function openPanel(mode,query=''){
  $('#paneltitle').textContent={index:'Subject index',contents:'Contents',search:'Search this book',settings:'Reading settings',jump:'Go to page'}[mode]
  const c=here()
  if(mode==='index'){
- panel.innerHTML='<p><a href="search.html">Search the guide, proposal, and drawing register →</a></p><label for="iterm">Filter 58 topics</label><input type="search" id="iterm" placeholder="Try ash, UF or pump"><p role="status" id="icount"></p>'+$('#subjects .listings').outerHTML
+ panel.innerHTML='<p><a href="search.html">Search the guide and proposal →</a> · <a href="drawings.html">Engineering drawings</a></p><label for="iterm">Filter 58 topics</label><input type="search" id="iterm" placeholder="Try ash, UF or pump"><p role="status" id="icount"></p>'+$('#subjects .listings').outerHTML
  const field=$('#iterm')
  field.oninput=()=>{let count=0;const q=field.value.trim().toLowerCase();panel.querySelectorAll('.subject').forEach(x=>{x.hidden=!x.textContent.toLowerCase().includes(q);if(!x.hidden)count++});$('#icount').textContent=count?count+' topics':'No matching topics. Try Search for full text.'}
  }
  if(mode==='contents'){
- panel.innerHTML=$('#contents nav').outerHTML
+ panel.innerHTML='<p><a href="drawings.html">Engineering drawing register →</a></p>'+$('#contents nav').outerHTML
  if(c)panel.querySelector('a[href="#'+c.id+'"]')?.setAttribute('aria-current','page')
  }
  if(mode==='search'){
