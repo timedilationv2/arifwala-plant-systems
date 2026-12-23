@@ -87,6 +87,8 @@ views={
 'index':'<header class="view-heading"><p class="eyebrow">Engineering reference</p><h1>Search &amp; index</h1><p>Search the proposal, subject register, edited guide and drawings.</p></header><form id="index-mobile-search" class="mobile-index-search" role="search"><label class="sr-only" for="index-mobile-query">Search the engineering reference</label><input id="index-mobile-query" type="search" placeholder="Find a topic or drawing ID…" autocomplete="off"><button type="submit">Search</button></form><div id="search-results" aria-live="polite"></div>',
 'water':serialize(water_intro)+serialize(wrecords), 'review':''.join(serialize(e) for e in review)
 ,'trace':'<header class="view-heading"><p class="eyebrow">Source walkthrough</p><h1 id="trace-title"></h1><p id="trace-description"></p></header><div id="trace-content"></div>'}
+if (R/'publication-home.html').exists():
+    views['home']=(R/'publication-home.html').read_text()
 body=''.join(f'<section id="view-{k}" class="portal-view view-{k}" data-view="{k}"'+(' hidden' if k!='home' else '')+'>'+v+'</section>' for k,v in views.items())
 shell=(R/'portal-shell.html').read_text().replace('<!-- DOC_NAV -->',serialize(nav)).replace('<!-- PORTAL_VIEWS -->',body)
 (R/'index.html').write_text(shell)
